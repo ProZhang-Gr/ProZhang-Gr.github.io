@@ -144,64 +144,6 @@ Robotics X Lab (High-Density Electronic Skin Development)
 Design of Tendon-Driven Dexterous Hand 
 *August  2024 – October 2024* -->
 
-<span class='anchor' id='-Pics'></span>
-
-# 📸 Pics
-
-<style>
-  .image-carousel {
-    overflow: hidden;
-    width: 100%;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  .image-carousel .carousel-items {
-    display: flex;
-    width: max-content;
-    animation: scroll-images 32s linear infinite;
-  }
-
-  .image-carousel .carousel-items:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes scroll-images {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .image-carousel img {
-    width: 420px;
-    height: 280px;
-    object-fit: cover;
-    margin-right: 16px;
-    border-radius: 8px;
-  }
-</style>
-
-<div class="image-carousel">
-  <div class="carousel-items">
-    <img src="images/Personal_Imgs/1.jpg">
-    <img src="images/Personal_Imgs/2.jpg">
-    <img src="images/Personal_Imgs/3.jpg">
-    <img src="images/Personal_Imgs/4.jpg">
-    <img src="images/Personal_Imgs/5.jpg">
-    <img src="images/Personal_Imgs/6.jpg">
-    <img src="images/Personal_Imgs/7.jpg">
-    <img src="images/Personal_Imgs/8.jpg">
-    <img src="images/Personal_Imgs/1.jpg">
-    <img src="images/Personal_Imgs/2.jpg">
-    <img src="images/Personal_Imgs/3.jpg">
-    <img src="images/Personal_Imgs/4.jpg">
-    <img src="images/Personal_Imgs/5.jpg">
-    <img src="images/Personal_Imgs/6.jpg">
-    <img src="images/Personal_Imgs/7.jpg">
-    <img src="images/Personal_Imgs/8.jpg">
-  </div>
-</div>
-
-
 <span class='anchor' id='-about-more'></span>
 # 🙋 如果你想了解我
 
