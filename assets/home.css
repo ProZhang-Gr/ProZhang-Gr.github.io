@@ -30,7 +30,8 @@ nav a { color: #555b61; font-size: 15px; }
 .profile-links li > span { color: #737a80; width: 17px; text-align: center; font-size: 13px; font-weight: 600; }
 .profile-links a { color: #565b61; }
 main { min-width: 0; }
-section { margin-bottom: 35px; scroll-margin-top: 24px; }
+section { margin-bottom: 35px; }
+section, #experience { scroll-margin-top: 24px; }
 h2 { margin: 0 0 17px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-size: 25px; font-weight: 650; letter-spacing: -.5px; line-height: 1.4; }
 p { margin: 0 0 15px; }
 strong { font-weight: 650; }
@@ -46,12 +47,27 @@ strong { font-weight: 650; }
 .news-list li { display: flex; gap: 20px; margin: 8px 0; }
 time { font-variant-numeric: tabular-nums; color: var(--muted); }
 .news-list time { flex: 0 0 67px; font-size: 14px; padding-top: 2px; }
-.internship header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-bottom: 5px; }
-.internship h3 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 650; text-wrap: balance; }
-.internship .position { font-weight: 400; white-space: nowrap; }
-.internship .dates { color: var(--muted); font-size: 14px; white-space: nowrap; }
-.internship p { margin: 0; font-size: 15px; text-wrap: balance; }
-.internship p[data-zh] > span { display: inline-block; }
+.experience-item {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr) auto;
+  grid-template-areas: "mark title dates" "mark info info";
+  align-items: baseline;
+  gap: 4px 22px;
+}
+.experience-item + .experience-item { border-top: 1px solid #f0f1f2; margin-top: 20px; padding-top: 20px; }
+.org-mark { grid-area: mark; place-self: center; width: 100%; height: auto; }
+.nju-mark { width: 85%; }
+.nwafu-mark { transform: scale(1.26); }
+.zgca-mark { width: 89%; }
+.zgci-mark { background: #173654; padding: 12px 8px; border-radius: 2px; }
+.experience-item h3 { grid-area: title; margin: 0; font-size: 16px; line-height: 1.5; font-weight: 650; text-wrap: balance; }
+.position { font-weight: 400; white-space: nowrap; }
+.position::before { content: "· "; }
+.dates { grid-area: dates; justify-self: end; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.experience-info { grid-area: info; }
+.experience-info p { margin: 0; font-size: 15px; text-wrap: pretty; }
+.experience-info a { white-space: nowrap; }
+.experience-info p[data-zh] > span { display: inline-block; }
 .section-note { color: var(--muted); font-size: 12px; margin-top: -7px; margin-bottom: 23px; }
 .paper { display: grid; grid-template-columns: 235px minmax(0, 1fr); align-items: center; gap: 25px; margin: 0 0 29px; }
 .paper + .paper { padding-top: 25px; border-top: 1px solid #f0f1f2; }
@@ -60,10 +76,10 @@ time { font-variant-numeric: tabular-nums; color: var(--muted); }
 .paper-figure img { width: 100%; height: 145px; object-fit: contain; display: block; }
 .venue-tag { position: absolute; left: 0; top: 0; padding: 2px 9px; color: white; background: #3d6681; font-size: 11px; font-weight: 600; letter-spacing: .2px; }
 .paper h3 { font-size: 16px; line-height: 1.5; margin: 0 0 8px; font-weight: 650; }
-.paper h3 a, .internship h3 a { color: var(--ink); }
+.paper h3 a, .experience-item h3 a { color: var(--ink); }
 .paper p { font-size: 13px; line-height: 1.6; margin-bottom: 5px; }
 .paper .paper-meta { color: var(--muted); font-size: 11px; }
-.paper .paper-links, .internship .paper-links { margin-top: 7px; margin-bottom: 0; font-size: 13px; }
+.paper .paper-links, .experience-info .paper-links { margin-top: 7px; margin-bottom: 0; font-size: 13px; }
 .paper-links span { color: #b5b9bc; margin: 0 5px; }
 .honors-list { padding-left: 20px; margin: 0; font-size: 14px; }
 .honors-list li { padding-left: 2px; margin: 9px 0; }
@@ -72,6 +88,10 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 html[lang="zh-CN"] main { line-height: 1.9; }
 html[lang="zh-CN"] h2 { font-size: 23px; }
 @media (min-width: 1400px) { .page { padding-top: 56px; } }
+@media (max-width: 1080px) {
+  .experience-item { grid-template-columns: 138px minmax(0, 1fr); grid-template-areas: "mark title" "mark dates" "mark info"; gap: 3px 18px; }
+  .dates { justify-self: start; font-size: 13px; }
+}
 @media (max-width: 980px) {
   .page { grid-template-columns: 185px minmax(0, 1fr); gap: 32px; padding: 36px 25px 0; }
   .paper { grid-template-columns: 185px minmax(0, 1fr); gap: 19px; }
@@ -109,6 +129,9 @@ html[lang="zh-CN"] h2 { font-size: 23px; }
   .nju-logo { width: 140px; }
   .lamda-logo { width: 100px; }
   .zgca-logo { width: 167px; margin-top: 4px; }
+  .experience-item { grid-template-columns: min(50%, 145px) minmax(0, 1fr); grid-template-areas: "mark dates" "title title" "info info"; gap: 5px 12px; }
+  .experience-item h3 { margin-top: 7px; }
+  .dates { align-self: center; justify-self: end; }
   .paper { grid-template-columns: 1fr; gap: 15px; }
   .paper-figure { width: 100%; max-width: 330px; min-height: 180px; }
   .paper-figure img { height: 160px; }
@@ -116,10 +139,14 @@ html[lang="zh-CN"] h2 { font-size: 23px; }
   .news-list li { gap: 13px; }
   .honors-list { font-size: 13px; }
 }
+@media (max-width: 400px) {
+  .position:lang(en) { display: block; margin-top: 2px; font-size: 15px; }
+  .position:lang(en)::before { content: none; }
+}
 @media print {
   .masthead, .profile-links, .skip-link { display: none; }
   .page { grid-template-columns: 170px 1fr; gap: 25px; padding: 0; }
   .profile { position: static; }
-  .paper, .internship, .affiliation-logos { break-inside: avoid; }
+  .paper, .experience-item, .affiliation-logos { break-inside: avoid; }
   a { color: inherit; }
 }
